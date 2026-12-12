@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hyprland Dotfiles | pxelight</title>
+  <title>pxelight</title>
+  <meta name="description" content="Virtual futures trading simulator, Hyprland dotfiles and Desmos math art.">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#030919">
+  <meta name="theme-color" content="#060a14">
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,102 +14,119 @@
   <meta name="apple-mobile-web-app-title" content="pxelight">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-  <meta name="description" content="Blue-themed Hyprland (Lua) dotfiles for Arch Linux. Download the zip and copy the folders into ~/.config.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Hyprland Dotfiles | pxelight">
-  <meta property="og:description" content="Blue-themed Hyprland (Lua) dotfiles for Arch Linux. Download the zip and copy the folders into ~/.config.">
-  <meta property="og:url" content="https://pxelight.github.io/dotfiles/">
-  <meta property="og:image" content="https://pxelight.github.io/dotfiles/assets/screenshots/showcase-1.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381d6f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381d6f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
   <style>
-    :root { --bg:#030919; --card:#071634; --accent:#236ee3; --hi:#81d6f8; --pastel:#89b4fa; --muted:rgba(235,240,255,.72); --border:rgba(255,255,255,.12); }
+    :root {
+      --bg:#060a14; --text:#e9ecf3; --muted:#8a93a6; --line:#1a2234; --accent:#4c8dff; --thumb:#0d1424;
+      --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { background:var(--bg); -webkit-text-size-adjust:100%; }
     body {
-      min-height:100dvh; color:#f5f7fb; -webkit-font-smoothing:antialiased;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;
+      min-height:100dvh; background:var(--bg); color:var(--text); font-family:var(--font); -webkit-font-smoothing:antialiased;
       padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      background:radial-gradient(50rem 32rem at 20% -10%,rgba(35,110,227,.28),transparent 60%),
-                 radial-gradient(40rem 30rem at 100% 100%,rgba(26,70,147,.3),transparent 60%),var(--bg);
-      background-attachment:fixed;
     }
     a { color:inherit; text-decoration:none; }
-    a:focus-visible, button:focus-visible { outline:3px solid var(--hi); outline-offset:3px; border-radius:14px; }
-    main { max-width:640px; margin:0 auto; padding:32px 20px 48px; }
-    .back { display:inline-block; font-size:15px; color:var(--hi); padding:8px 0; }
-    h1 { margin-top:24px; font-size:34px; font-weight:700; letter-spacing:-.02em; }
-    .intro { margin:10px 0 28px; font-size:18px; line-height:1.5; color:var(--muted); }
-    code { font-family:ui-monospace,Menlo,monospace; font-size:.92em; color:var(--hi); }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    ::selection { background:var(--accent); color:#fff; }
+    .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
 
-    .glass {
-      background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:20px;
-      -webkit-backdrop-filter:blur(24px) saturate(160%); backdrop-filter:blur(24px) saturate(160%);
+    header { display:flex; justify-content:space-between; align-items:center; height:64px; border-bottom:1px solid var(--line); }
+    .logo { font-weight:700; font-size:18px; letter-spacing:-.02em; }
+    header a:last-child { font-size:14px; color:var(--muted); }
+    header a:last-child:hover { color:var(--text); }
+
+    .intro { padding:72px 0 48px; }
+    h1 { font-size:44px; font-weight:700; letter-spacing:-.035em; line-height:1.1; }
+    .intro p { margin-top:14px; font-size:18px; line-height:1.55; color:var(--muted); max-width:480px; }
+
+    .row { display:flex; align-items:center; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
+    .row:last-child { border-bottom:1px solid var(--line); }
+    .thumb { flex:none; width:96px; height:72px; border-radius:8px; background:var(--thumb); overflow:hidden; }
+    .thumb svg { display:block; width:100%; height:100%; }
+    .info { flex:1; min-width:0; }
+    .info h2 { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+    .info p { margin-top:4px; font-size:15px; line-height:1.45; color:var(--muted); }
+    .arrow { flex:none; color:var(--muted); font-size:20px; transition:transform .2s, color .2s; }
+    .row:hover .arrow { color:var(--accent); transform:translateX(4px); }
+    .row:hover h2 { color:var(--accent); }
+
+    footer { padding:36px 0 56px; display:flex; gap:20px; color:var(--muted); }
+    footer a { display:grid; place-items:center; width:32px; height:32px; transition:color .2s; }
+    footer a:hover { color:var(--text); }
+    footer svg { width:22px; height:22px; fill:currentColor; }
+
+    @media (max-width:520px) {
+      .intro { padding:48px 0 32px; }
+      h1 { font-size:36px; }
+      .thumb { width:76px; height:58px; }
+      .arrow { display:none; }
     }
-    .btn {
-      display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px;
-      background:var(--accent); color:#fff; font-size:17px; font-weight:600; border-radius:16px; transition:background .2s, transform .2s;
-    }
-    .btn:hover { background:#3a82f0; }
-    .btn:active { transform:scale(.98); }
-    .meta { margin-top:10px; text-align:center; font-size:14px; color:var(--muted); }
-
-    .shots { margin:36px 0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .shots a { display:block; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--card); }
-    .shots img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
-
-    h2 { font-size:22px; font-weight:600; letter-spacing:-.01em; margin-bottom:14px; }
-    ol { list-style:none; counter-reset:s; display:flex; flex-direction:column; gap:12px; }
-    ol li { counter-increment:s; display:flex; gap:14px; padding:16px; font-size:16px; line-height:1.5; color:var(--muted); }
-    ol li::before { content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-size:14px; font-weight:600; display:grid; place-items:center; margin-top:1px; }
-    ol li b { color:#fff; font-weight:600; }
-
-    section { margin-top:36px; }
-    .apps { padding:16px; font-size:15px; line-height:1.7; color:var(--muted); }
-    .apps p + p { margin-top:8px; }
-    .note { margin-top:12px; font-size:14px; line-height:1.5; color:var(--muted); }
-
-    footer { margin-top:44px; font-size:14px; color:var(--muted); }
-
-    @media (max-width:480px) { .shots { grid-template-columns:1fr; } h1 { font-size:30px; } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
   </style>
 </head>
 <body>
-<main>
-  <a href="/" class="back">‹ Home</a>
+<div class="wrap">
 
-  <h1>Hyprland Dotfiles</h1>
-  <p class="intro">A blue Hyprland setup for Arch Linux, written in Lua. Download it and drop the folders into <code>~/.config</code>.</p>
+  <header>
+    <a href="/" class="logo">pxelight</a>
+    <a href="https://linktr.ee/pxelight" target="_blank" rel="noopener noreferrer">Linktree ↗</a>
+  </header>
 
-  <a href="assets/configs/dotfiles.zip" download="dotfiles.zip" class="btn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-    Download dotfiles.zip
-  </a>
-  <p class="meta">Hyprland v0.56 or newer</p>
+  <main>
+    <section class="intro">
+      <h1>Trader. Hyprland &amp; Desmos creator.</h1>
+      <p>A virtual futures simulator, my Hyprland setup, and math drawings.</p>
+    </section>
 
-  <div class="shots">
-    <a href="assets/screenshots/showcase-1.png" target="_blank" rel="noopener"><img src="assets/screenshots/showcase-1.png" alt="Main workspace with Waybar" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x375/071634/81d6f8?text=showcase-1';"></a>
-    <a href="assets/screenshots/showcase-2.png" target="_blank" rel="noopener"><img src="assets/screenshots/showcase-2.png" alt="Lock screen and terminal" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x375/071634/81d6f8?text=showcase-2';"></a>
-  </div>
+    <a class="row" href="./futures/">
+      <div class="thumb">
+        <svg viewBox="0 0 96 72" aria-hidden="true">
+          <g stroke-width="2" stroke-linecap="round" stroke="#4c8dff" fill="#4c8dff">
+            <g><line x1="14" y1="40" x2="14" y2="58"/><rect x="11" y="44" width="6" height="10" rx="1"/></g>
+            <g opacity=".45"><line x1="28" y1="34" x2="28" y2="54"/><rect x="25" y="38" width="6" height="11" rx="1"/></g>
+            <g><line x1="42" y1="30" x2="42" y2="48"/><rect x="39" y="34" width="6" height="9" rx="1"/></g>
+            <g><line x1="56" y1="22" x2="56" y2="42"/><rect x="53" y="26" width="6" height="11" rx="1"/></g>
+            <g opacity=".45"><line x1="70" y1="18" x2="70" y2="36"/><rect x="67" y="22" width="6" height="8" rx="1"/></g>
+            <g><line x1="84" y1="12" x2="84" y2="32"/><rect x="81" y="16" width="6" height="12" rx="1"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h2>Demo Futures</h2><p>Practice leveraged futures trading with virtual money. Turkish only.</p></div>
+      <span class="arrow">→</span>
+    </a>
 
-  <section>
-    <h2>How to install</h2>
-    <ol>
-      <li class="glass"><span><b>Extract the zip.</b> Right-click it and choose Extract here.</span></li>
-      <li class="glass"><span><b>Move the folders into <code>.config</code>.</b> In your home folder press <code>Ctrl+H</code> to show hidden files, then drag <code>hypr</code>, <code>waybar</code> and the others into <code>.config</code>. If asked, choose <b>Merge</b>, never Replace.</span></li>
-      <li class="glass"><span><b>Log out and back in.</b> Done.</span></li>
-    </ol>
-    <p class="note">Tip: copy your current <code>~/.config</code> somewhere safe first, in case you want to go back.</p>
-  </section>
+    <a class="row" href="./dotfiles/">
+      <div class="thumb">
+        <svg viewBox="0 0 96 72" aria-hidden="true">
+          <rect x="8" y="10" width="38" height="52" rx="4" fill="none" stroke="#4c8dff" stroke-width="2"/>
+          <rect x="52" y="10" width="36" height="24" rx="4" fill="none" stroke="#4c8dff" stroke-width="2" opacity=".5"/>
+          <rect x="52" y="38" width="36" height="24" rx="4" fill="none" stroke="#4c8dff" stroke-width="2" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="info"><h2>Hyprland Dotfiles</h2><p>My blue Hyprland setup for Arch. Download and drop into ~/.config.</p></div>
+      <span class="arrow">→</span>
+    </a>
 
-  <section>
-    <h2>Programs you need</h2>
-    <div class="glass apps">
-      <p>hyprland, waybar, kitty, rofi, swaync, wlogout (AUR), fastfetch, btop, pavucontrol, spotify-player, nm-connection-editor, qs</p>
-      <p>Install them with <code>pacman</code> or an AUR helper like <code>yay</code>.</p>
-    </div>
-  </section>
+    <a class="row" href="https://linktr.ee/pxelight" target="_blank" rel="noopener noreferrer">
+      <div class="thumb">
+        <svg viewBox="0 0 96 72" aria-hidden="true">
+          <path d="M4 52 C 20 6, 36 6, 48 36 S 76 66, 92 20" fill="none" stroke="#4c8dff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M4 24 C 22 62, 36 62, 48 36 S 76 8, 92 48" fill="none" stroke="#4c8dff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="info"><h2>Desmos Artworks</h2><p>Graphs and drawings made from math equations.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+  </main>
 
-  <footer>&copy; 2026 pxelight</footer>
-</main>
+  <footer>
+    <a href="https://github.com/Pxelight" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+    <a href="https://youtube.com/@pxelight" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a href="https://instagram.com/pxelight" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+    <a href="mailto:pxelight@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a>
+  </footer>
+
+</div>
 </body>
 </html>
