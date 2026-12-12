@@ -25,8 +25,7 @@ A gallery of mathematical visualizations, complex functions, and geometric desig
 - Website: https://pxelight.github.io
 - Linktree: https://linktr.ee/pxelight
 - GitHub: https://github.com/Pxelight
-- X: https://x.com/gokhan0155d
-- YouTube: https://youtube.com/@pxelight
+- - YouTube: https://youtube.com/@pxelight
 - Instagram: https://instagram.com/pxelight
 - Email: pxelight@gmail.com
 
